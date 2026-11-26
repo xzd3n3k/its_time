@@ -9,7 +9,8 @@
 {#if compact}
   <footer class="footer compact">
     <div class="inner">
-      <img src="/img/logo.png" alt="It's Time" width="104" height="72" class="logo-sm" />
+      <img src="/img/logo.png" alt="It's Time" width="104" height="72" class="logo-sm logo-on-light" />
+      <img src="/img/logo-svetle.png" alt="It's Time" width="104" height="72" class="logo-sm logo-on-dark" />
       <p class="muted">{site.tagline}</p>
       <a href="/objednavka" class="btn btn-red" style="--px: 26px">Objednat nyní</a>
     </div>
@@ -18,7 +19,8 @@
   <footer class="footer">
     <div class="inner">
       <div class="col">
-        <img src="/img/logo.png" alt="It's Time" width="122" height="84" class="logo" />
+        <img src="/img/logo.png" alt="It's Time" width="122" height="84" class="logo logo-on-light" />
+        <img src="/img/logo-svetle.png" alt="It's Time" width="122" height="84" class="logo logo-on-dark" />
         <p class="muted">{site.tagline}</p>
       </div>
       <div class="col">
@@ -58,7 +60,7 @@
   h2 { margin: 0 0 12px; font-size: 22px; }
   .row { padding: 3px 0; }
   .row a { color: var(--navy); text-decoration: underline; }
-  .row a:hover { color: var(--blue); }
+  .row a:hover { color: var(--accent); }
   .strong { font-weight: 600; }
   .hours { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; }
 
@@ -66,8 +68,12 @@
   .compact .inner { align-items: center; justify-content: space-between; gap: 20px 32px; }
   .logo-sm { display: block; height: 72px; width: auto; }
 
+  /* místo pro plovoucí přepínač tématu vpravo dole, když obsah sahá k okraji */
+  @media (max-width: 1240px) {
+    .footer, .compact { padding-bottom: 92px; }
+  }
   @media (max-width: 520px) {
-    .footer { padding: 40px 16px; }
+    .footer { padding: 40px 16px 84px; }
     .compact .inner { flex-direction: column; text-align: center; }
   }
 </style>

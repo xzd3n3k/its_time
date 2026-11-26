@@ -59,7 +59,7 @@
   }
   .gold, .navy { width: 150px; height: 173px; }
   .gold { background: var(--gold); }
-  .navy { background: var(--navy); }
+  .navy { background: var(--navy-bg); }
   .hex :global(.hex-img) {
     position: absolute;
     left: 4px;
@@ -70,7 +70,7 @@
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   }
   .ring { left: 12px; top: 12px; width: 126px; height: 149px; background: var(--gold); }
-  .core { left: 3px; top: 3px; width: 120px; height: 143px; background: var(--navy); }
+  .core { left: 3px; top: 3px; width: 120px; height: 143px; background: var(--navy-bg); }
   .logo { position: absolute; left: 12px; top: 40px; width: 96px; height: auto; display: block; }
 
   @media (max-width: 520px) { .hex-frame { --s: 0.74; } }

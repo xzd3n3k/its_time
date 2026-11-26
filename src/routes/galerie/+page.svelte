@@ -131,7 +131,7 @@
     .photo-title { opacity: 1; transform: none; padding: 20px 10px 8px; font-size: 15px; }
   }
 
-  .cta { background: #FFFFFF; border: 2px solid var(--gold); border-radius: 6px; padding: 40px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .cta { background: var(--surface); border: 2px solid var(--gold); border-radius: 6px; padding: 40px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
   .cta h2 { margin: 0; font-size: 30px; line-height: 1.3; }
   .cta p { margin: 0; font-size: 20px; max-width: 34em; }
   .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px; }
@@ -143,7 +143,7 @@
     padding: 0;
     border: 0;
     border-radius: 6px;
-    background: var(--navy);
+    background: var(--navy-bg);
     color: var(--cream);
     overflow: visible;
   }
@@ -159,7 +159,7 @@
     border: 0;
     border-radius: 50%;
     background: var(--cream);
-    color: var(--navy);
+    color: var(--ink);
     font-size: 28px;
     line-height: 1;
     cursor: pointer;

@@ -202,7 +202,7 @@
 <style>
   .narrow { max-width: 760px; margin: 0 auto; }
 
-  .phone-alt { background: #FFFFFF; border: 2px solid var(--gold); border-radius: 6px; padding: 20px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  .phone-alt { background: var(--surface); border: 2px solid var(--gold); border-radius: 6px; padding: 20px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
   .phone-alt span { font-size: 20px; }
 
   .form { padding: 32px; display: flex; flex-direction: column; gap: 24px; }
@@ -221,23 +221,23 @@
     padding: 6px 14px;
     border: 1px solid var(--line);
     border-radius: 6px;
-    background: #FFFFFF;
+    background: var(--surface);
     cursor: pointer;
     transition: background-color .15s, border-color .15s, opacity .15s;
   }
-  .opt:hover { border-color: var(--blue); }
-  .opt.checked { background: var(--cream); border-color: var(--blue); }
+  .opt:hover { border-color: var(--accent); }
+  .opt.checked { background: var(--bg); border-color: var(--accent); }
   .opt.disabled { opacity: .55; cursor: not-allowed; }
   .opt.disabled:hover { border-color: var(--line); }
   .opt input { width: 26px; height: 26px; margin: 0; flex: 0 0 auto; accent-color: var(--blue); cursor: inherit; }
   .opt input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   .opt-name { flex: 1 1 0; min-width: 0; overflow-wrap: normal; }
-  .note { font-style: normal; color: var(--red-dark); font-weight: 700; margin-left: .3em; }
-  .opt-price { white-space: nowrap; font-weight: 700; color: var(--blue); }
+  .note { font-style: normal; color: var(--red-text); font-weight: 700; margin-left: .3em; }
+  .opt-price { white-space: nowrap; font-weight: 700; color: var(--accent); }
 
   .total { background: var(--sand); border: 2px solid var(--gold); border-radius: 6px; padding: 20px 24px; }
   .total-label { font-weight: 700; color: var(--muted); }
-  .total-value { font-family: var(--serif); font-size: 34px; line-height: 1.2; font-weight: 700; color: var(--blue); margin: 4px 0 8px; }
+  .total-value { font-family: var(--serif); font-size: 34px; line-height: 1.2; font-weight: 700; color: var(--accent); margin: 4px 0 8px; }
   .total-note { color: var(--muted); font-size: 17px; }
 
   @media (max-width: 520px) {

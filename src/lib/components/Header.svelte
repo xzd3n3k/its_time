@@ -17,7 +17,8 @@
 <header class="site-header">
   <div class="inner">
     <a href="/" class="logo" aria-label="It's Time – úvodní stránka">
-      <img src="/img/logo.png" alt="It's Time" width="99" height="68" />
+      <img src="/img/logo.png" alt="It's Time" width="99" height="68" class="logo-on-light" />
+      <img src="/img/logo-svetle.png" alt="It's Time" width="99" height="68" class="logo-on-dark" />
     </a>
     <nav class="site-nav" aria-label="Hlavní navigace">
       {#each links as link (link.href)}
@@ -43,7 +44,7 @@
     position: sticky;
     top: 0;
     z-index: 10;
-    background: #FFFFFF;
+    background: var(--surface);
     border-bottom: 1px solid var(--line);
     padding: 8px 24px;
   }

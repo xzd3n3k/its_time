@@ -3,6 +3,7 @@
   import { page } from '$app/state';
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
+  import ThemeToggle from '$lib/components/ThemeToggle.svelte';
 
   let { data, children } = $props();
 </script>
@@ -17,6 +18,8 @@
 
 <Footer site={data.site} compact={page.url.pathname.startsWith('/kontakty')} />
 
+<ThemeToggle />
+
 <style>
   .skip-link {
     position: absolute;
@@ -24,10 +27,10 @@
     top: -60px;
     z-index: 100;
     padding: 10px 16px;
-    background: var(--navy);
-    color: #FFFFFF;
+    background: var(--ink);
+    color: var(--white);
     border-radius: 6px;
     font-weight: 700;
   }
-  .skip-link:focus { top: 8px; color: #FFFFFF; }
+  .skip-link:focus { top: 8px; color: var(--white); }
 </style>

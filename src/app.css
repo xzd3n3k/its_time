@@ -11,27 +11,88 @@
 @font-face{font-family:'Merriweather';font-style:normal;font-weight:900;font-display:swap;src:url(/fonts/merriweather-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 /* ---------- Barvy a základ ---------- */
+/*
+  Sémantické tokeny. Tmavé téma (data-theme="dark" na <html>) přemapuje stejné role
+  na tmavou paletu – komponenty používají jen tokeny, ne konkrétní barvy.
+*/
 :root {
-  --cream: #F6F1E7;
-  --sand: #EFE6D2;
+  color-scheme: light;
+  /* plochy */
+  --bg: #F6F1E7;          /* pozadí stránky */
+  --surface: #FFFFFF;     /* karty, hlavička, formuláře */
+  --sand: #EFE6D2;        /* tónované panely, patička */
   --sand-2: #EDE5D3;
-  --navy: #1B2A41;
-  --blue: #1F4E79;
-  --blue-dark: #10304F;
-  --gold: #B08D57;
-  --gold-light: #E9D8B4;
-  --red: #C93A2B;
-  --red-dark: #8F2519;
+  --navy-bg: #1B2A41;     /* tmavé bloky (specialita, mozaika) */
+  /* text */
+  --navy: #1B2A41;        /* nadpisy, hlavní text, navigace */
   --text: #1B2A41;
   --muted: #3D4858;
+  --accent: #1F4E79;      /* ceny, odkazy, obrysová tlačítka */
+  --accent-hover: #10304F;
+  --red-text: #8F2519;    /* zvýrazněné poznámky, chyby */
+  /* tlačítka a akcenty */
+  --blue: #1F4E79;        /* pozadí modrých tlačítek a štítků */
+  --blue-hover: #18405F;
+  --red: #C93A2B;
+  --red-hover: #B23224;
+  --red-dark: #8F2519;    /* stín červených tlačítek */
+  --gold: #B08D57;
+  --gold-light: #E9D8B4;
+  /* linky */
   --line: #D9D0BF;
   --line-2: #C9BFA9;
   --line-3: #E5DDCC;
   --dots: #9C917B;
   --input: #8C8573;
+  /* stavy */
+  --ok-bg: #E8F1E4; --ok-line: #2F5D3A; --ok-text: #1F3F27;
+  --err-bg: #F9E5E2; --err-text: #7A2016;
+  --shadow: 0 4px 16px rgba(27, 42, 65, .14);
+  /* konstanty (stejné v obou tématech) */
+  --ink: #1B2A41;         /* tmavý text na světlých plochách (zlatá tlačítka, štítky) */
+  --cream: #F6F1E7;       /* světlý text na tmavých plochách */
+  --white: #FFFFFF;
   --serif: 'Merriweather', Georgia, serif;
   --sans: 'Atkinson Hyperlegible Next', Verdana, sans-serif;
   --header-h: 86px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111823;
+  --surface: #1A2333;
+  --sand: #18212F;
+  --sand-2: #1D2737;
+  --navy-bg: #22324D;
+  --navy: #EDE6D6;
+  --text: #E4DED1;
+  --muted: #A9B2C0;
+  --accent: #8FBCE8;
+  --accent-hover: #B9D6F3;
+  --red-text: #F29A8F;
+  --blue: #2D6AA3;
+  --blue-hover: #3A7BB8;
+  --red: #C93A2B;
+  --red-hover: #D9483A;
+  --red-dark: #7A1F15;
+  --gold: #C4A06A;
+  --gold-light: #E9D8B4;
+  --line: #2C3749;
+  --line-2: #374459;
+  --line-3: #263143;
+  --dots: #4D5B73;
+  --input: #5C6B86;
+  --ok-bg: #16301F; --ok-line: #4E9A63; --ok-text: #C4E9CD;
+  --err-bg: #3A1915; --err-text: #F7C6BF;
+  --shadow: 0 4px 18px rgba(0, 0, 0, .45);
+}
+
+/* plynulé přepnutí tématu (třídu přidá přepínač jen na chvíli) */
+:root.theme-switching,
+:root.theme-switching *,
+:root.theme-switching *::before,
+:root.theme-switching *::after {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease !important;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -48,7 +109,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--cream);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
   font-size: 18px;
@@ -58,8 +119,8 @@ body {
 
 img { max-width: 100%; }
 
-a { color: var(--blue); }
-a:hover { color: var(--blue-dark); }
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 h1, h2, h3 { font-family: var(--serif); font-weight: 700; color: var(--navy); }
@@ -96,16 +157,16 @@ input, textarea, button, select { font: inherit; }
   transition: background-color .15s, color .15s, box-shadow .15s, transform .1s;
 }
 .btn-block { display: flex; width: 100%; }
-.btn-red { background: var(--red); color: #FFFFFF; }
-.btn-red:hover { background: #B23224; color: #FFFFFF; }
+.btn-red { background: var(--red); color: var(--white); }
+.btn-red:hover { background: var(--red-hover); color: var(--white); }
 .btn-shadow { box-shadow: 0 4px 0 var(--red-dark); }
 .btn-shadow:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--red-dark); }
-.btn-blue { background: var(--blue); color: #FFFFFF; }
-.btn-blue:hover { background: #18405F; color: #FFFFFF; }
-.btn-outline { background: transparent; border: 2px solid var(--blue); color: var(--blue); }
-.btn-outline:hover { background: var(--blue); color: #FFFFFF; }
+.btn-blue { background: var(--blue); color: var(--white); }
+.btn-blue:hover { background: var(--blue-hover); color: var(--white); }
+.btn-outline { background: transparent; border: 2px solid var(--accent); color: var(--accent); }
+.btn-outline:hover { background: var(--accent); color: var(--bg); }
 .btn-outline-navy { background: transparent; border: 2px solid var(--navy); color: var(--navy); }
-.btn-outline-navy:hover { background: var(--navy); color: #FFFFFF; }
+.btn-outline-navy:hover { background: var(--navy); color: var(--bg); }
 .btn:disabled { opacity: .6; cursor: wait; }
 
 /* ---------- Typografie sekcí ---------- */
@@ -127,7 +188,7 @@ input, textarea, button, select { font: inherit; }
   font-size: 34px;
 }
 
-.card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 6px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
 
 .pill {
   display: inline-block;
@@ -142,21 +203,21 @@ input, textarea, button, select { font: inherit; }
   font-family: var(--serif);
   font-weight: 700;
   line-height: 1.1;
-  color: var(--blue);
+  color: var(--accent);
 }
 
 /* ---------- Formuláře ---------- */
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-weight: 700; }
 .field .hint { color: var(--muted); font-size: 16px; }
-.field .err { color: var(--red-dark); font-size: 16px; font-weight: 700; }
+.field .err { color: var(--red-text); font-size: 16px; font-weight: 700; }
 .input {
   width: 100%;
   min-height: 52px;
   padding: 0 14px;
   border: 2px solid var(--input);
   border-radius: 6px;
-  background: #FFFFFF;
+  background: var(--surface);
   color: var(--text);
   font-size: 18px;
 }
@@ -172,9 +233,14 @@ textarea.input { padding: 12px 14px; resize: vertical; }
   font-weight: 700;
   text-align: center;
 }
-.status.ok { background: #E8F1E4; border: 2px solid #2F5D3A; color: #1F3F27; }
-.status.chyba { background: #F9E5E2; border: 2px solid var(--red); color: #7A2016; }
+.status.ok { background: var(--ok-bg); border: 2px solid var(--ok-line); color: var(--ok-text); }
+.status.chyba { background: var(--err-bg); border: 2px solid var(--red); color: var(--err-text); }
 .status a { color: inherit; }
+
+/* logo: tmavá varianta na světlém pozadí, světlá na tmavém */
+.logo-on-dark { display: none !important; }
+:root[data-theme='dark'] .logo-on-light { display: none !important; }
+:root[data-theme='dark'] .logo-on-dark { display: block !important; }
 
 /* ---------- Mobil ---------- */
 @media (max-width: 820px) {

@@ -94,7 +94,7 @@
     font-size: 46px;
     line-height: 1.1;
     font-weight: 700;
-    color: var(--blue);
+    color: var(--accent);
     font-variant-numeric: tabular-nums;
   }
   .line { display: none; }

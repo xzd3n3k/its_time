@@ -135,7 +135,7 @@
 
 <style>
   /* Úvod */
-  .hero { background: var(--cream); padding: 56px 24px 64px; border-bottom: 3px solid var(--navy); }
+  .hero { background: var(--bg); padding: 56px 24px 64px; border-bottom: 3px solid var(--navy); }
   .hero-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 48px; }
   .hero-text { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; color: var(--muted); }
@@ -147,9 +147,9 @@
   .hero-visual { flex: 1 1 460px; min-width: 0; display: flex; justify-content: center; }
 
   /* Akce */
-  .promo { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; background: #FFFFFF; border: 3px solid var(--red); border-radius: 6px; overflow: hidden; }
+  .promo { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px; background: var(--surface); border: 3px solid var(--red); border-radius: 6px; overflow: hidden; }
   .promo-text { flex: 1 1 360px; min-width: 0; padding: 32px 36px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-  .promo-pill { background: var(--red); color: #FFFFFF; font-size: 17px; padding: 4px 16px; }
+  .promo-pill { background: var(--red); color: var(--white); font-size: 17px; padding: 4px 16px; }
   .promo h2 { margin: 0; font-size: 34px; line-height: 1.25; font-weight: 900; }
   .promo p { margin: 0; font-size: 21px; color: var(--muted); }
   .promo-buy { flex: 0 1 340px; min-width: 0; padding: 24px 36px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
@@ -166,7 +166,7 @@
   /* Poukaz */
   .voucher { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; background: var(--sand); border: 2px solid var(--gold); border-radius: 6px; padding: 32px 36px; }
   .voucher-text { flex: 1 1 340px; min-width: 0; }
-  .kicker { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red-dark); font-size: 15px; }
+  .kicker { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red-text); font-size: 15px; }
   .voucher h2 { margin: 6px 0 8px; font-size: 30px; line-height: 1.25; }
   .voucher p { margin: 0; font-size: 20px; color: var(--muted); }
 
@@ -176,7 +176,7 @@
   .work-more { margin-top: 24px; text-align: center; }
 
   /* Výzva */
-  .cta { background: #FFFFFF; border: 2px solid var(--gold); border-radius: 6px; padding: 40px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .cta { background: var(--surface); border: 2px solid var(--gold); border-radius: 6px; padding: 40px 32px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
   .cta h2 { margin: 0; font-size: 34px; }
   .cta p { margin: 0; font-size: 20px; max-width: 34em; }
   .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px; }

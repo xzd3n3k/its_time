@@ -148,8 +148,8 @@
   .info { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
   .box { padding: 24px 28px; }
   .label { font-weight: 700; color: var(--muted); }
-  .big-phone { display: inline-block; font-family: var(--serif); font-size: 30px; line-height: 1.3; font-weight: 700; color: var(--blue); text-decoration: none; white-space: nowrap; }
-  .big-link { font-size: 22px; font-weight: 600; color: var(--blue); }
+  .big-phone { display: inline-block; font-family: var(--serif); font-size: 30px; line-height: 1.3; font-weight: 700; color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .big-link { font-size: 22px; font-weight: 600; color: var(--accent); }
   .address { font-size: 22px; font-weight: 600; color: var(--navy); text-decoration: none; }
   .address:hover { text-decoration: underline; }
   .hours { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dotted var(--dots); white-space: nowrap; }
