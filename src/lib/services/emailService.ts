@@ -6,27 +6,40 @@ export interface ContactForm {
 }
 
 const API_URL = 'https://hypextream.pythonanywhere.com/send-email';
+const TIMEOUT_MS = 20000;
 
 export const emailService = {
-  sendEmail: async (form: ContactForm) => {
+  async sendEmail(form: ContactForm): Promise<unknown> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
+        signal: controller.signal,
       });
 
+      const data = await response.json().catch(() => null);
       if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.detail || 'Failed to send email');
+        throw new Error((data && (data as { detail?: string }).detail) || `HTTP ${response.status}`);
       }
-
-      return await response.json();
-    } catch (err) {
-      console.error('Email send error:', err);
-      throw err;
+      return data;
+    } finally {
+      clearTimeout(timer);
     }
   },
 };
+
+/** Volné ověření e-mailu (stejně jako prohlížeč u type="email", jen s doménou s tečkou). */
+export function isEmail(v: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+}
+
+/** Telefon: povolí mezery, +, závorky a pomlčky; vyžaduje 9–15 číslic. */
+export function isPhone(v: string): boolean {
+  if (/[^\d\s+()-]/.test(v)) return false;
+  const digits = v.replace(/\D/g, '');
+  return digits.length >= 9 && digits.length <= 15;
+}

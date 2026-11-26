@@ -1,35 +1,33 @@
 <script lang="ts">
-  import favicon_logo from '$lib/assets/favicon_logo.svg';
   import '../app.css';
-  import Navbar from './Navbar.svelte';
-  import { Toaster } from 'svelte-sonner';
+  import { page } from '$app/state';
+  import Header from '$lib/components/Header.svelte';
+  import Footer from '$lib/components/Footer.svelte';
 
   let { children } = $props();
-
-  const icons = [
-    '/phone.svg',
-    '/email.svg',
-    '/location.svg',
-    '/hand_wash.svg',
-    '/standard_package.svg',
-    '/premium_package.svg',
-    '/wax.svg',
-    '/paint_correction.svg',
-    '/ceramic_coating.svg',
-    '/ozone_disinfection.svg',
-    '/logo_zakladni.svg',
-  ];
 </script>
 
-<svelte:head>
-  <link rel="icon" href={favicon_logo} />
-  {#each icons as icon, i (i)}
-    <link rel="preload" as="image" href={icon} />
-  {/each}
-</svelte:head>
+<a href="#obsah" class="skip-link">Přeskočit na obsah</a>
 
-<Navbar></Navbar>
+<Header />
 
-{@render children?.()}
+<main id="obsah">
+  {@render children?.()}
+</main>
 
-<Toaster position="bottom-right" />
+<Footer compact={page.url.pathname.startsWith('/kontakty')} />
+
+<style>
+  .skip-link {
+    position: absolute;
+    left: 8px;
+    top: -60px;
+    z-index: 100;
+    padding: 10px 16px;
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  .skip-link:focus { top: 8px; color: #FFFFFF; }
+</style>
