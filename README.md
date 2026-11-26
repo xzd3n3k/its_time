@@ -13,10 +13,19 @@ npm run lint
 npm test         # testy pravidel objednávky
 ```
 
+## Obsah a admin panel
+
+Obsah spravuje **admin panel** (repo `its_time_shop`, Vercel) a ukládá ho do Supabase.
+Web si data stáhne **při buildu** v serverových `load` funkcích (`src/lib/server/content.ts`) –
+výsledek je dál statický a rychlý. Tlačítko „Publikovat na web“ v adminu spustí nový build přes Netlify build hook.
+
+Proměnné na Netlify: `SUPABASE_URL`, `SUPABASE_ANON_KEY` (jen čtení). Když nejsou nastavené
+(lokální vývoj, testy), použije se obsah z JSON souborů níže. Pokud databáze při buildu neodpoví,
+build selže a na webu zůstane poslední funkční verze.
+
 ## Obsah a data
 
-Veškerý obsah (kontakty, otevírací doba, čísla, ceník, pravidla objednávky, galerie) je oddělený od šablon
-a připravený na přechod do databáze + admin panelu:
+Výchozí obsah (záloha a zdroj pro `seed.sql` adminu):
 
 | Soubor | Obsah |
 | --- | --- |
@@ -24,11 +33,12 @@ a připravený na přechod do databáze + admin panelu:
 | `src/lib/content/data/site.json` | Firma, kontakty, otevírací doba, čísla, „tři jistoty“, výběr fotek na úvod |
 | `src/lib/content/data/catalog.json` | Kategorie, podskupiny a **služby** (ceny, popisy, štítky, pravidla kombinací) |
 | `src/lib/content/data/gallery.json` | Fotky galerie (titulek, alt, rozlišení, publikováno, pořadí) |
-| `src/lib/content/index.ts` | **Jediný přístupový bod** k datům (`getSite`, `getCatalog`, `getGallery`). Při napojení DB stačí přepsat tento soubor. |
+| `src/lib/server/content.ts` | Načtení obsahu pro stránky (databáze, nebo JSON jako záloha) |
+| `src/lib/content/index.ts` | Sdílené výběry nad daty a výchozí obsah z JSON |
 | `src/lib/order.ts` | Logika objednávky nad katalogem (testy v `order.test.ts`) |
 | `src/lib/format.ts` | Formátování cen a telefonu |
 
-Stránky data dostávají přes `load()` v `+layout.ts` / `+page.ts`.
+Stránky data dostávají přes `load()` v `+layout.server.ts` / `+page.server.ts`.
 
 ### Úpravy
 

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { getCatalog } from '$lib/content';
+import { catalogFromJson } from '$lib/content';
 import { createOrder } from '$lib/order';
 import { plain } from '$lib/format';
 
-const order = createOrder(getCatalog());
+const order = createOrder(catalogFromJson());
 const pick = (...ids: string[]) => ids.reduce((sel, id) => order.toggle(sel, id, true), new Set<string>());
 const text = (sel: Set<string>) => plain(order.summarize(sel).text);
 const svc = (id: string) => order.groups.flatMap((g) => g.options).find((s) => s.id === id)!;

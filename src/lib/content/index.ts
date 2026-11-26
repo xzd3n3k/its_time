@@ -1,9 +1,9 @@
 /**
- * Přístup k obsahu webu.
+ * Obsah webu – sdílené typy, výchozí data (JSON) a pomocné výběry.
  *
- * Stránky čtou data výhradně přes tyto funkce (v `load`), nikdy přímo z JSON.
- * Až vznikne databáze a admin panel, stačí přepsat implementaci zde
- * (např. dotazy do Supabase) – tvar vrácených dat zůstane stejný.
+ * Stránky dostávají data přes serverové `load` (src/lib/server/content.ts), které je
+ * při buildu stáhnou z databáze spravované admin panelem. JSON v ./data slouží jako
+ * záložní zdroj pro lokální vývoj a testy (když databáze není nastavená).
  */
 import siteJson from './data/site.json';
 import catalogJson from './data/catalog.json';
@@ -25,13 +25,13 @@ const bySort = <T extends { sortOrder: number }>(a: T, b: T) => a.sortOrder - b.
 
 // JSON vynechává výchozí hodnoty – doplníme je, ať má zbytek aplikace úplná data
 // (v databázi to budou výchozí hodnoty sloupců).
-type ServiceInput = Partial<Omit<Service, 'price' | 'rules'>> &
+export type ServiceInput = Partial<Omit<Service, 'price' | 'rules'>> &
   Pick<Service, 'id' | 'categoryId' | 'name' | 'sortOrder'> & {
     price: Partial<ServicePrice> & Pick<ServicePrice, 'min' | 'max'>;
     rules?: Partial<ServiceRules>;
   };
 
-function normalizeService(s: ServiceInput): Service {
+export function normalizeService(s: ServiceInput): Service {
   return {
     groupId: null,
     orderLabel: null,
@@ -59,8 +59,8 @@ function normalizeService(s: ServiceInput): Service {
   } as Service;
 }
 
-export function getSite(): Site {
-  const site = siteJson as Site;
+/** seřadí obsah webu (sdíleno pro JSON i databázi) */
+export function finalizeSite(site: Site): Site {
   return {
     ...site,
     hours: [...site.hours].sort(bySort),
@@ -69,23 +69,39 @@ export function getSite(): Site {
   };
 }
 
-export function getCatalog(): Catalog {
-  const categories = [...(catalogJson.categories as ServiceCategory[])].sort(bySort);
-  const catRank = new Map(categories.map((c, i) => [c.id, i]));
+export function finalizeCatalog(categories: ServiceCategory[], groups: ServiceGroup[], services: Service[]): Catalog {
+  const cats = [...categories].sort(bySort);
+  const catRank = new Map(cats.map((c, i) => [c.id, i]));
   // sortOrder služby platí v rámci kategorie → řadíme kategorie, pak služby
-  const services = (catalogJson.services as ServiceInput[])
-    .map(normalizeService)
-    .sort((a, b) => (catRank.get(a.categoryId) ?? 99) - (catRank.get(b.categoryId) ?? 99) || bySort(a, b));
   return {
-    categories,
-    groups: [...(catalogJson.groups as ServiceGroup[])].sort(bySort),
-    services,
+    categories: cats,
+    groups: [...groups].sort(bySort),
+    services: [...services].sort(
+      (a, b) => (catRank.get(a.categoryId) ?? 99) - (catRank.get(b.categoryId) ?? 99) || bySort(a, b),
+    ),
   };
 }
 
-/** publikované fotky galerie v pořadí */
-export function getGallery(): GalleryPhoto[] {
-  return (galleryJson as GalleryPhoto[]).filter((p) => p.published).sort(bySort);
+export function finalizeGallery(photos: GalleryPhoto[]): GalleryPhoto[] {
+  return photos.filter((p) => p.published).sort(bySort);
+}
+
+// ---- výchozí data z JSON (lokální vývoj, testy) ----
+
+export function siteFromJson(): Site {
+  return finalizeSite(siteJson as Site);
+}
+
+export function catalogFromJson(): Catalog {
+  return finalizeCatalog(
+    catalogJson.categories as ServiceCategory[],
+    catalogJson.groups as ServiceGroup[],
+    (catalogJson.services as ServiceInput[]).map(normalizeService),
+  );
+}
+
+export function galleryFromJson(): GalleryPhoto[] {
+  return finalizeGallery(galleryJson as GalleryPhoto[]);
 }
 
 // ---------------------------------------------------------------------------
