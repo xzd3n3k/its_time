@@ -2,29 +2,23 @@
   import { onMount, tick } from 'svelte';
   import Seo from '$lib/components/Seo.svelte';
   import FormStatus from '$lib/components/FormStatus.svelte';
-  import { contact } from '$lib/data/contact';
   import { emailService, isEmail, isPhone } from '$lib/services/emailService';
-  import {
-    orderGroups,
-    optionState,
-    summarize,
-    toggle,
-    isOptionId,
-    plain,
-    NBSP,
-    type OptionId,
-  } from '$lib/data/services';
+  import { createOrder } from '$lib/order';
+  import { phoneLocal, plain } from '$lib/format';
 
-  const phone = contact.phoneShort.split(' ').join(NBSP);
+  let { data } = $props();
+  const site = $derived(data.site);
+  const order = $derived(createOrder(data.catalog));
+
   const empty = () => ({ jmeno: '', email: '', telefon: '', vozidlo: '', poznamka: '', web: '' });
 
   let form = $state(empty());
-  let selected: Set<OptionId> = $state(new Set());
+  let selected: Set<string> = $state(new Set());
   let touched = $state(false);
   let sending = $state(false);
   let status: 'ok' | 'chyba' | null = $state(null);
 
-  const summary = $derived(summarize(selected));
+  const summary = $derived(order.summarize(selected));
 
   const errors = $derived({
     jmeno: form.jmeno.trim() ? '' : 'Vyplňte prosím jméno.',
@@ -41,13 +35,13 @@
   // Předvýběr služby z odkazu, např. /objednavka?sluzba=okna (z ceníku a úvodní stránky)
   onMount(() => {
     const ids = new URLSearchParams(window.location.search).getAll('sluzba');
-    let next: Set<OptionId> = new Set();
-    for (const id of ids) if (isOptionId(id)) next = toggle(next, id, true);
+    let next = new Set<string>();
+    for (const id of ids) if (order.has(id)) next = order.toggle(next, id, true);
     if (next.size) selected = next;
   });
 
-  function onToggle(id: OptionId, e: Event) {
-    selected = toggle(selected, id, (e.currentTarget as HTMLInputElement).checked);
+  function onToggle(id: string, e: Event) {
+    selected = order.toggle(selected, id, (e.currentTarget as HTMLInputElement).checked);
   }
 
   async function submit(e: SubmitEvent) {
@@ -117,11 +111,12 @@
 
     <div class="phone-alt">
       <span>Raději si to domluvíte po telefonu?</span>
-      <a href="tel:{contact.phone}" class="btn btn-blue nowrap" style="--fs: 21px">Zavolat: {phone}</a>
+      <a href="tel:{site.phone}" class="btn btn-blue nowrap" style="--fs: 21px">Zavolat: {phoneLocal(site.phone)}</a>
     </div>
 
     <form class="card form" onsubmit={submit} novalidate>
       <FormStatus
+        {site}
         {status}
         okText="Děkujeme, objednávku jsme přijali. Ozveme se vám co nejdříve a potvrdíme termín i cenu."
       />
@@ -153,10 +148,10 @@
 
       <fieldset aria-describedby="o-sluzby-err">
         <legend>2. Vyberte služby</legend>
-        {#each orderGroups as group (group.title)}
+        {#each order.groups as group (group.id)}
           <div class="group-title">{group.title}</div>
           {#each group.options as opt (opt.id)}
-            {@const st = optionState(opt, selected)}
+            {@const st = order.state(opt, selected)}
             {@const checked = selected.has(opt.id)}
             <label class="opt" class:checked class:disabled={st.disabled}>
               <input type="checkbox" {checked} disabled={st.disabled} onchange={(e) => onToggle(opt.id, e)} />

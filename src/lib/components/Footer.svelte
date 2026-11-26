@@ -1,15 +1,16 @@
 <script lang="ts">
-  import { contact } from '$lib/data/contact';
+  import type { Site } from '$lib/content';
+  import { phoneIntl } from '$lib/format';
 
-  /** kompaktní patička (stránka Kontakty – údaje i otevírací doba jsou přímo na stránce) */
-  let { compact = false }: { compact?: boolean } = $props();
+  /** compact: kompaktní patička (stránka Kontakty – údaje i otevírací doba jsou přímo na stránce) */
+  let { site, compact = false }: { site: Site; compact?: boolean } = $props();
 </script>
 
 {#if compact}
   <footer class="footer compact">
     <div class="inner">
       <img src="/img/logo.png" alt="It's Time" width="104" height="72" class="logo-sm" />
-      <p class="muted">Detailingová služba v Brně-Chrlicích.</p>
+      <p class="muted">{site.tagline}</p>
       <a href="/objednavka" class="btn btn-red" style="--px: 26px">Objednat nyní</a>
     </div>
   </footer>
@@ -18,18 +19,18 @@
     <div class="inner">
       <div class="col">
         <img src="/img/logo.png" alt="It's Time" width="122" height="84" class="logo" />
-        <p class="muted">Detailingová služba v Brně-Chrlicích.</p>
+        <p class="muted">{site.tagline}</p>
       </div>
       <div class="col">
         <h2>Kontakt</h2>
-        <div class="row"><a href="tel:{contact.phone}" class="strong">{contact.phoneFull}</a></div>
-        <div class="row"><a href="mailto:{contact.email}">{contact.email}</a></div>
-        <div class="row"><a href={contact.mapUrl} target="_blank" rel="noopener">{contact.address}</a></div>
-        <div class="row muted">IČO {contact.ico}</div>
+        <div class="row"><a href="tel:{site.phone}" class="strong">{phoneIntl(site.phone)}</a></div>
+        <div class="row"><a href="mailto:{site.email}">{site.email}</a></div>
+        <div class="row"><a href={site.mapUrl} target="_blank" rel="noopener">{site.address}</a></div>
+        <div class="row muted">IČO {site.ico}</div>
       </div>
       <div class="col">
         <h2>Otevírací doba</h2>
-        {#each contact.hours as h (h.days)}
+        {#each site.hours as h (h.id)}
           <div class="row hours"><span>{h.days}</span><span>{h.time}</span></div>
         {/each}
       </div>

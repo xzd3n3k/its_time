@@ -2,40 +2,35 @@
   import Seo from '$lib/components/Seo.svelte';
   import Stats from '$lib/components/Stats.svelte';
   import HexMosaic from '$lib/components/HexMosaic.svelte';
-  import { contact } from '$lib/data/contact';
-  import { kc, price } from '$lib/data/services';
+  import Photo from '$lib/components/Photo.svelte';
+  import { promoService, servicesIn, type GalleryPhoto } from '$lib/content';
+  import { kc, phoneLocal } from '$lib/format';
 
-  const phone = contact.phoneShort.replace(/ /g, ' ');
+  let { data } = $props();
+  const { site, catalog, gallery } = $derived(data);
 
-  const offers = [
-    {
-      title: 'Mytí a interiér',
-      text: 'Detailní mytí, čistý interiér nebo obojí v jednom balíčku.',
-      from: true,
-      price: price.myti,
-      href: '/sluzby#myti',
-    },
-    {
-      title: 'Keramická ochrana oken',
-      text: 'Čistý výhled i v dešti. Voda z oken sama stéká. Záruka 12 měsíců.',
-      from: false,
-      price: price.okna,
-      href: '/sluzby#okna',
-    },
-    {
-      title: 'Péče o lak',
-      text: 'Leštění, zimní balíček a keramická ochrana laku.',
-      from: true,
-      price: price.zimni,
-      href: '/sluzby#lak',
-    },
-  ];
+  const byIds = (ids: string[]) =>
+    ids.map((id) => gallery.find((p) => p.id === id)).filter((p): p is GalleryPhoto => !!p);
 
-  const work = [
-    { src: '/img/audi-a7.png', alt: 'Červené Audi po detailingu v naší dílně' },
-    { src: '/img/bmw-bile.png', alt: 'Bílé BMW po detailingu v naší dílně' },
-    { src: '/img/porsche-cerne.png', alt: 'Černé Porsche po detailingu v naší dílně' },
-  ];
+  const statText = (id: string) => {
+    const s = site.stats.find((x) => x.id === id);
+    return s ? s.value.toFixed(s.decimals) + s.suffix : '';
+  };
+
+  const promo = $derived(promoService(catalog));
+
+  // karty „Co pro vaše auto děláme“ = kategorie s teaserem; cena = nejnižší cena v kategorii
+  const offers = $derived(
+    catalog.categories
+      .filter((c) => c.teaser)
+      .map((c) => {
+        const prices = servicesIn(catalog, c.id)
+          .filter((s) => s.showInPricing && !s.price.onRequest && s.price.min > 0)
+          .map((s) => s.price.min);
+        const min = Math.min(...prices);
+        return { id: c.id, title: c.name, text: c.teaser!.text, min, from: new Set(prices).size > 1 };
+      }),
+  );
 </script>
 
 <Seo
@@ -52,16 +47,16 @@
       <p class="lead">Od důkladného mytí až po finální lesk. Cenu i termín domluvíme předem.</p>
       <div class="actions">
         <a href="/objednavka" class="btn btn-red btn-shadow" style="--h: 64px; --px: 36px; --fs: 22px">Domluvit si termín</a>
-        <a href="tel:{contact.phone}" class="btn btn-outline-navy nowrap" style="--h: 64px; --px: 28px; --fs: 22px">{phone}</a>
+        <a href="tel:{site.phone}" class="btn btn-outline-navy nowrap" style="--h: 64px; --px: 28px; --fs: 22px">{phoneLocal(site.phone)}</a>
       </div>
       <ul class="checks">
-        <li>✓ 360+ zakázek</li>
-        <li>✓ 10+ let zkušeností</li>
+        <li>✓ {statText('zakazky')} zakázek</li>
+        <li>✓ {statText('roky')} let zkušeností</li>
         <li>✓ Záruka na keramiku</li>
       </ul>
     </div>
     <div class="hero-visual">
-      <HexMosaic />
+      <HexMosaic photos={byIds(site.heroMosaic)} />
     </div>
   </div>
 </section>
@@ -69,32 +64,34 @@
 <div class="page">
   <div class="container stack" style="gap: 64px">
     <!-- Akce: sezónní balíček -->
-    <section class="promo" aria-labelledby="akce">
-      <div class="promo-text">
-        <span class="pill promo-pill">Akce</span>
-        <h2 id="akce">Zimní balíček</h2>
-        <p>Detailní mytí, vyhlazení laku a grafenový vosk.</p>
-      </div>
-      <div class="promo-buy">
-        <div class="promo-price">{kc(price.zimni)}</div>
-        <a href="/objednavka?sluzba=zimni" class="btn btn-red btn-shadow nowrap" style="--h: 60px; --px: 28px; --fs: 21px">Domluvit termín</a>
-      </div>
-    </section>
+    {#if promo?.promo}
+      <section class="promo" aria-labelledby="akce">
+        <div class="promo-text">
+          <span class="pill promo-pill">{promo.badge ?? 'Akce'}</span>
+          <h2 id="akce">{promo.promo.title}</h2>
+          <p>{promo.promo.text}</p>
+        </div>
+        <div class="promo-buy">
+          <div class="promo-price">{kc(promo.price.min)}</div>
+          <a href="/objednavka?sluzba={promo.id}" class="btn btn-red btn-shadow nowrap" style="--h: 60px; --px: 28px; --fs: 21px">Domluvit termín</a>
+        </div>
+      </section>
+    {/if}
 
-    <Stats />
+    <Stats stats={site.stats} />
 
     <!-- Co děláme -->
     <section>
       <h2 class="section-title">Co pro vaše auto děláme</h2>
       <div class="offers">
-        {#each offers as o (o.title)}
+        {#each offers as o (o.id)}
           <div class="card offer">
             <h3>{o.title}</h3>
             <p class="muted">{o.text}</p>
             <div class="offer-foot">
               <div class="muted">{o.from ? 'Cena od' : 'Cena'}</div>
-              <div class="price offer-price">{kc(o.price)}</div>
-              <a href={o.href} class="btn btn-outline btn-block">Zobrazit ceník</a>
+              <div class="price offer-price">{kc(o.min)}</div>
+              <a href="/sluzby#{o.id}" class="btn btn-outline btn-block">Zobrazit ceník</a>
             </div>
           </div>
         {/each}
@@ -115,8 +112,8 @@
     <section>
       <h2 class="section-title">Naše práce</h2>
       <div class="work">
-        {#each work as w (w.src)}
-          <img src={w.src} alt={w.alt} width="310" height="310" loading="lazy" decoding="async" />
+        {#each byIds(site.homeWork) as photo (photo.id)}
+          <Photo {photo} sizes="(max-width: 520px) calc(100vw - 32px), (max-width: 1128px) 33vw, 347px" />
         {/each}
       </div>
       <div class="work-more">
@@ -131,7 +128,7 @@
       <div class="cta-actions">
         <a href="/objednavka" class="btn btn-red btn-shadow" style="--h: 60px; --px: 36px; --fs: 22px">Domluvit si termín</a>
       </div>
-      <div class="muted">{contact.address}</div>
+      <div class="muted">{site.address}</div>
     </section>
   </div>
 </div>
@@ -175,7 +172,7 @@
 
   /* Práce */
   .work { display: flex; flex-wrap: wrap; gap: 20px; }
-  .work img { flex: 1 1 200px; min-width: 0; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; display: block; }
+  .work :global(img) { flex: 1 1 200px; min-width: 0; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; display: block; }
   .work-more { margin-top: 24px; text-align: center; }
 
   /* Výzva */

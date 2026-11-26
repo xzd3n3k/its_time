@@ -1,0 +1,29 @@
+{
+  "companyName": "It's Time",
+  "tagline": "Detailingová služba v Brně-Chrlicích.",
+  "ico": "24372307",
+  "phone": "+420727964649",
+  "email": "itstime.brno@gmail.com",
+  "address": "Zámecká 33/57, Brno-Chrlice",
+  "mapUrl": "https://maps.google.com/?q=Z%C3%A1meck%C3%A1+33%2F57+Brno-Chrlice",
+  "siteUrl": "https://www.itstime.cz",
+  "surchargeNote": "U vozidel kategorie SUV a MPV a u vozů s nadměrným znečištěním může být cena služby navýšena o příplatek. Jeho výši vám sdělíme vždy předem, před zahájením prací.",
+  "hours": [
+    { "id": "po-pa", "days": "Pondělí – Pátek", "time": "8:00 – 18:00", "sortOrder": 1 },
+    { "id": "so", "days": "Sobota", "time": "10:00 – 16:00", "sortOrder": 2 },
+    { "id": "ne", "days": "Neděle", "time": "Po domluvě", "sortOrder": 3 }
+  ],
+  "stats": [
+    { "id": "zakazky", "value": 360, "decimals": 0, "suffix": "+", "label": "Realizovaných zakázek", "sortOrder": 1 },
+    { "id": "klienti", "value": 80, "decimals": 0, "suffix": "", "label": "Stálých klientů", "sortOrder": 2 },
+    { "id": "roky", "value": 10, "decimals": 0, "suffix": "+", "label": "Let zkušeností", "sortOrder": 3 },
+    { "id": "hodnoceni", "value": 5, "decimals": 1, "suffix": "", "label": "Průměrné hodnocení", "sortOrder": 4 }
+  ],
+  "promises": [
+    { "id": "cena", "title": "Cenu sdělíme předem", "text": "I případný příplatek oznámíme předem.", "sortOrder": 1 },
+    { "id": "zaruka", "title": "Záruka 12 měsíců", "text": "Na keramickou ochranu oken KMKZ Window Coat.", "sortOrder": 2 },
+    { "id": "puvod", "title": "Původ produktů vždy uvedeme", "text": "Používáme produkty z Japonska, Jižní Koreje (Gyeon) a Německa (Koch-Chemie).", "sortOrder": 3 }
+  ],
+  "heroMosaic": ["audi-r8", "porsche-cayenne", "audi-a7", "mercedes-s", "audi-rs5", "bmw-m3"],
+  "homeWork": ["audi-a7", "bmw-m3", "porsche-cayenne"]
+}

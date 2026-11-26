@@ -1,6 +1,9 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { contact } from '$lib/data/contact';
+  import type { Site } from '$lib/content';
+  import { phoneLocal } from '$lib/format';
+
+  let { site }: { site: Site } = $props();
 
   const links = [
     { href: '/galerie', label: 'Galerie' },
@@ -25,7 +28,7 @@
           aria-current={isActive(link.href) ? 'page' : undefined}>{link.label}</a
         >
       {/each}
-      <a href="tel:{contact.phone}" class="nav-link phone">{contact.phoneShort.replace(/ /g, ' ')}</a>
+      <a href="tel:{site.phone}" class="nav-link phone">{phoneLocal(site.phone)}</a>
       <a
         href="/objednavka"
         class="btn btn-red order"

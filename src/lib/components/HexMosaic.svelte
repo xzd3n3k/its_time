@@ -1,11 +1,17 @@
 <script lang="ts">
-  const hexes = [
-    { x: 77, y: 0, src: '/img/audi-r8.jpg' },
-    { x: 231, y: 0, src: '/img/porsche-cerne.png' },
-    { x: 0, y: 130, src: '/img/audi-a7.png' },
-    { x: 308, y: 130, src: '/img/mercedes-zeleny.png' },
-    { x: 77, y: 260, src: '/img/audi-bile.png' },
-    { x: 231, y: 260, src: '/img/bmw-bile.png' },
+  import Photo from '$lib/components/Photo.svelte';
+  import type { GalleryPhoto } from '$lib/content';
+
+  /** až 6 fotek, prostřední pozice je vždy logo */
+  let { photos }: { photos: GalleryPhoto[] } = $props();
+
+  const positions = [
+    { x: 77, y: 0 },
+    { x: 231, y: 0 },
+    { x: 0, y: 130 },
+    { x: 308, y: 130 },
+    { x: 77, y: 260 },
+    { x: 231, y: 260 },
   ];
 </script>
 
@@ -16,9 +22,9 @@
 -->
 <div class="hex-frame">
   <div class="hex-wrap">
-    {#each hexes as h (h.src)}
-      <div class="hex gold" style="left: {h.x}px; top: {h.y}px">
-        <img src={h.src} alt="" class="hex-img" loading="eager" decoding="async" />
+    {#each photos.slice(0, positions.length) as photo, i (photo.id)}
+      <div class="hex gold" style="left: {positions[i].x}px; top: {positions[i].y}px">
+        <Photo {photo} alt="" sizes="142px" class="hex-img" loading="eager" />
       </div>
     {/each}
     <div class="hex navy" style="left: 154px; top: 130px">
@@ -54,7 +60,7 @@
   .gold, .navy { width: 150px; height: 173px; }
   .gold { background: var(--gold); }
   .navy { background: var(--navy); }
-  .hex-img {
+  .hex :global(.hex-img) {
     position: absolute;
     left: 4px;
     top: 4px;

@@ -4,18 +4,18 @@
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
 
-  let { children } = $props();
+  let { data, children } = $props();
 </script>
 
 <a href="#obsah" class="skip-link">Přeskočit na obsah</a>
 
-<Header />
+<Header site={data.site} />
 
 <main id="obsah">
   {@render children?.()}
 </main>
 
-<Footer compact={page.url.pathname.startsWith('/kontakty')} />
+<Footer site={data.site} compact={page.url.pathname.startsWith('/kontakty')} />
 
 <style>
   .skip-link {

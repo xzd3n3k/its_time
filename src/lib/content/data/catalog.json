@@ -1,0 +1,174 @@
+{
+  "categories": [
+    { "id": "myti", "name": "Mytí a interiér", "navLabel": "Mytí a interiér", "orderTitle": "Mytí a interiér", "layout": "packages", "teaser": { "text": "Detailní mytí, čistý interiér nebo obojí v jednom balíčku." }, "sortOrder": 1, "orderSortOrder": 1 },
+    { "id": "okna", "name": "Keramická ochrana oken", "navLabel": "Okna", "orderTitle": "Okna", "layout": "feature", "teaser": { "text": "Čistý výhled i v dešti. Voda z oken sama stéká. Záruka 12 měsíců." }, "sortOrder": 2, "orderSortOrder": 3 },
+    { "id": "doplnky", "name": "Doplňkové služby", "navLabel": "Doplňkové služby", "orderTitle": "Doplňky k balíčku Interiér nebo Venek i vnitřek", "layout": "addons", "teaser": null, "sortOrder": 3, "orderSortOrder": 2 },
+    { "id": "lak", "name": "Péče o lak", "navLabel": "Péče o lak", "orderTitle": "Péče o lak", "layout": "groups", "teaser": { "text": "Leštění, zimní balíček a keramická ochrana laku." }, "sortOrder": 4, "orderSortOrder": 4 },
+    { "id": "poukaz", "name": "Dárkový poukaz", "navLabel": "Dárkový poukaz", "orderTitle": "Dárek", "layout": "voucher", "teaser": null, "sortOrder": 5, "orderSortOrder": 5 }
+  ],
+  "groups": [
+    { "id": "lesteni", "categoryId": "lak", "title": "Leštění laku", "description": "Strojní leštění pro obnovu hloubky a lesku laku", "originBadge": null, "sortOrder": 1 },
+    { "id": "keramika", "categoryId": "lak", "title": "Keramická ochrana laku", "description": "Dlouhodobá ochrana a lesk laku", "originBadge": "Jižní Korea", "sortOrder": 2 }
+  ],
+  "services": [
+    {
+      "id": "myti",
+      "categoryId": "myti",
+      "name": "Detailní mytí",
+      "description": "Naše nejpodrobnější mytí včetně chemické dekontaminace laku a kol",
+      "features": [
+        "Předmytí aktivní pěnou",
+        "Ruční mytí karoserie, podběhů a kol",
+        "Mytí rukavicí 2×: pH neutrální a keramický šampon",
+        "Chemická dekontaminace laku a kol (rez, asfalt, hmyz, brzdový prach)",
+        "Šetrné sušení vozu, včetně mezidveřního prostoru",
+        "Vyleštění oken exteriéru",
+        "Impregnace pneumatik"
+      ],
+      "price": { "min": 1999, "max": 1999 },
+      "ribbon": { "text": "★ Nejdůkladnější mytí u nás", "tone": "red" },
+      "rules": {
+        "blockedBy": ["zimni"],
+        "blockedNote": "už je ve vybraném balíčku",
+        "upgrade": { "with": "vv", "label": "Detailní mytí místo základního", "price": 999, "note": "v balíčku je základní mytí" }
+      },
+      "sortOrder": 1
+    },
+    {
+      "id": "int",
+      "categoryId": "myti",
+      "name": "Interiér",
+      "description": "Čistý a svěží vnitřek vozu",
+      "features": [
+        "Kompletní vysátí vozu",
+        "Čištění plastů, kůže, pedálů a kolejniček sedaček",
+        "Vyfoukání interiéru stlačeným vzduchem",
+        "Vyleštění oken, lesklých dekorů a displejů",
+        "Závěrečné vysátí celého interiéru",
+        "Provonění interiéru"
+      ],
+      "price": { "min": 2499, "max": 2499 },
+      "rules": { "isPackage": true, "excludes": ["vv"] },
+      "sortOrder": 2
+    },
+    {
+      "id": "vv",
+      "categoryId": "myti",
+      "name": "Venek i vnitřek",
+      "orderNote": "doporučujeme",
+      "description": "Základní mytí a interiér v jednom balíčku",
+      "features": [
+        "Základní ruční mytí (aktivní pěna, karoserie, kola, sušení)",
+        "Kompletní vysátí vozu",
+        "Čištění plastů, kůže, pedálů a kolejniček sedaček",
+        "Vyfoukání interiéru stlačeným vzduchem",
+        "Vyleštění oken, lesklých dekorů a displejů",
+        "Závěrečné vysátí celého interiéru",
+        "Provonění interiéru"
+      ],
+      "price": { "min": 3499, "max": 3499 },
+      "ribbon": { "text": "Doporučujeme · mytí i interiér v jednom", "tone": "blue" },
+      "rules": { "isPackage": true, "excludes": ["int"], "blockedBy": ["zimni"], "blockedNote": "nelze se zimním balíčkem" },
+      "sortOrder": 3
+    },
+    {
+      "id": "okna",
+      "categoryId": "okna",
+      "name": "Kamikaze Collection",
+      "orderLabel": "Keramická ochrana oken KMKZ Window Coat",
+      "orderNote": "záruka 12 měsíců",
+      "description": "Čistý výhled i v dešti. Voda z oken sama stéká a sklo se snadněji udržuje.",
+      "features": ["Lepší výhled za deště", "Snadnější údržba skel"],
+      "price": { "min": 2999, "max": 2999 },
+      "feature": { "kicker": "Naše specialita · Keramická ochrana oken", "subtitle": "KMKZ Window Coat", "originBadge": "Japonský produkt", "warranty": "Záruka 12 měsíců" },
+      "sortOrder": 1
+    },
+    {
+      "id": "tep",
+      "categoryId": "doplnky",
+      "name": "Tepování",
+      "description": "Hloubkové čištění sedadel a koberců. Vůz se předává pouze suchý, po kompletním vysušení.",
+      "price": { "min": 2000, "max": 2500, "note": "Cena podle stavu" },
+      "badge": "Doplněk",
+      "rules": { "requiresPackage": true },
+      "sortOrder": 1
+    },
+    {
+      "id": "imp",
+      "categoryId": "doplnky",
+      "name": "Impregnace interiéru",
+      "description": "Ochrana kůže a interiérových plastů včetně palubní desky. Povrchy musí být předem vyčištěné.",
+      "price": { "min": 1500, "max": 2000, "note": "Cena podle rozsahu interiéru" },
+      "badge": "Doplněk",
+      "rules": { "requiresPackage": true },
+      "sortOrder": 2
+    },
+    {
+      "id": "ozon",
+      "categoryId": "doplnky",
+      "name": "Dezinfekce ozonem",
+      "description": "",
+      "price": { "min": 0, "max": 0 },
+      "badge": "Doplněk",
+      "showInPricing": false,
+      "rules": { "requiresPackage": true },
+      "sortOrder": 3
+    },
+    {
+      "id": "zimni",
+      "categoryId": "lak",
+      "groupId": "lesteni",
+      "name": "Zimní balíček",
+      "orderNote": "akce",
+      "description": "Detailní mytí, strojní vyhlazení laku a grafenový vosk (ochrana laku na 8–12 měsíců)",
+      "price": { "min": 4999, "max": 4999 },
+      "badge": "Akce",
+      "promo": { "title": "Zimní balíček", "text": "Detailní mytí, vyhlazení laku a grafenový vosk." },
+      "rules": { "excludes": ["jedno"] },
+      "sortOrder": 1
+    },
+    {
+      "id": "jedno",
+      "categoryId": "lak",
+      "groupId": "lesteni",
+      "name": "Jednokrokové leštění",
+      "description": "Jednokrokové leštění celého vozu",
+      "price": { "min": 7000, "max": 7000 },
+      "rules": { "excludes": ["zimni"], "blockedBy": ["zimni"], "blockedNote": "nelze se zimním balíčkem" },
+      "sortOrder": 2
+    },
+    {
+      "id": "kz",
+      "categoryId": "lak",
+      "groupId": "keramika",
+      "name": "Základní",
+      "orderLabel": "Keramická ochrana laku – základní",
+      "description": "Ochrana na 1 rok, cca 10 000 km",
+      "price": { "min": 12000, "max": 12000 },
+      "rules": { "excludes": ["kd"], "blockedBy": ["zimni"], "blockedNote": "nelze se zimním balíčkem" },
+      "sortOrder": 3
+    },
+    {
+      "id": "kd",
+      "categoryId": "lak",
+      "groupId": "keramika",
+      "name": "Dlouhodobá",
+      "orderLabel": "Keramická ochrana laku – dlouhodobá",
+      "description": "Ochrana 2 – 3 roky, cca 50 000 km",
+      "price": { "min": 20000, "max": 20000 },
+      "rules": { "excludes": ["kz"], "blockedBy": ["zimni"], "blockedNote": "nelze se zimním balíčkem" },
+      "sortOrder": 4
+    },
+    {
+      "id": "poukaz",
+      "categoryId": "poukaz",
+      "name": "Dárkový poukaz",
+      "pricingTitle": "Darujte lesk",
+      "orderNote": "částku domluvíme",
+      "description": "Dárek pro každého řidiče. Poukaz na jakoukoli službu vám doručíme až domů.",
+      "features": ["Platnost 12 měsíců od vydání", "Na vybranou službu nebo na vámi zvolenou částku", "Doručení až domů"],
+      "price": { "min": 0, "max": 0, "onRequest": true },
+      "sortOrder": 1
+    }
+  ]
+}

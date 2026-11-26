@@ -1,97 +1,19 @@
 <script lang="ts">
   import Seo from '$lib/components/Seo.svelte';
-  import { contact } from '$lib/data/contact';
-  import { kc, kcRange, price } from '$lib/data/services';
+  import { addons, groupsIn, requiresPackageText, servicesIn, type Service } from '$lib/content';
+  import { phoneLocal, priceFrom, priceRange } from '$lib/format';
 
-  const phone = contact.phoneShort.replace(/ /g, ' ');
+  let { data } = $props();
+  const { site, catalog } = $derived(data);
 
-  const addons = [
-    { label: 'Tepování', price: `od ${kc(price.tepovaniMin)}` },
-    { label: 'Impregnace interiéru', price: `od ${kc(price.impregnaceMin)}` },
-    { label: 'Dezinfekce ozonem', price: kc(0) },
-  ];
+  const pricing = (categoryId: string, groupId?: string) =>
+    servicesIn(catalog, categoryId, groupId).filter((s) => s.showInPricing);
 
-  const packages = [
-    {
-      id: 'myti',
-      variant: 'red',
-      ribbon: '★ Nejdůkladnější mytí u nás',
-      title: 'Detailní mytí',
-      lead: 'Naše nejpodrobnější mytí včetně chemické dekontaminace laku a kol',
-      items: [
-        'Předmytí aktivní pěnou',
-        'Ruční mytí karoserie, podběhů a kol',
-        'Mytí rukavicí 2×: pH neutrální a keramický šampon',
-        'Chemická dekontaminace laku a kol (rez, asfalt, hmyz, brzdový prach)',
-        'Šetrné sušení vozu, včetně mezidveřního prostoru',
-        'Vyleštění oken exteriéru',
-        'Impregnace pneumatik',
-      ],
-      addons: false,
-      price: price.myti,
-      button: 'btn-red',
-    },
-    {
-      id: 'int',
-      variant: 'plain',
-      ribbon: '',
-      title: 'Interiér',
-      lead: 'Čistý a svěží vnitřek vozu',
-      items: [
-        'Kompletní vysátí vozu',
-        'Čištění plastů, kůže, pedálů a kolejniček sedaček',
-        'Vyfoukání interiéru stlačeným vzduchem',
-        'Vyleštění oken, lesklých dekorů a displejů',
-        'Závěrečné vysátí celého interiéru',
-        'Provonění interiéru',
-      ],
-      addons: true,
-      price: price.interier,
-      button: 'btn-outline',
-    },
-    {
-      id: 'vv',
-      variant: 'blue',
-      ribbon: 'Doporučujeme · mytí i interiér v jednom',
-      title: 'Venek i vnitřek',
-      lead: 'Základní mytí a interiér v jednom balíčku',
-      items: [
-        'Základní ruční mytí (aktivní pěna, karoserie, kola, sušení)',
-        'Kompletní vysátí vozu',
-        'Čištění plastů, kůže, pedálů a kolejniček sedaček',
-        'Vyfoukání interiéru stlačeným vzduchem',
-        'Vyleštění oken, lesklých dekorů a displejů',
-        'Závěrečné vysátí celého interiéru',
-        'Provonění interiéru',
-      ],
-      addons: true,
-      price: price.venekVnitrek,
-      button: 'btn-blue',
-    },
-  ] as const;
+  const packageAddons = $derived(addons(catalog));
+  const needsPackage = $derived(requiresPackageText(catalog));
 
-  const extras = [
-    {
-      title: 'Tepování',
-      text: 'Hloubkové čištění sedadel a koberců. Vůz se předává pouze suchý, po kompletním vysušení.',
-      sub: 'Cena podle stavu',
-      price: kcRange(price.tepovaniMin, price.tepovaniMax),
-    },
-    {
-      title: 'Impregnace interiéru',
-      text: 'Ochrana kůže a interiérových plastů včetně palubní desky. Povrchy musí být předem vyčištěné.',
-      sub: 'Cena podle rozsahu interiéru',
-      price: kcRange(price.impregnaceMin, price.impregnaceMax),
-    },
-  ];
-
-  const jump = [
-    { href: '#myti', label: 'Mytí a interiér' },
-    { href: '#okna', label: 'Okna' },
-    { href: '#doplnky', label: 'Doplňkové služby' },
-    { href: '#lak', label: 'Péče o lak' },
-    { href: '#poukaz', label: 'Dárkový poukaz' },
-  ];
+  const buttonClass = (s: Service) =>
+    s.ribbon?.tone === 'red' ? 'btn-red' : s.ribbon?.tone === 'blue' ? 'btn-blue' : 'btn-outline';
 </script>
 
 <Seo
@@ -109,190 +31,167 @@
 
     <!-- Tři jistoty -->
     <div class="promises">
-      <div>
-        <div class="promise-title">Cenu sdělíme předem</div>
-        <div class="muted">I případný příplatek oznámíme předem.</div>
-      </div>
-      <div>
-        <div class="promise-title">Záruka 12 měsíců</div>
-        <div class="muted">Na keramickou ochranu oken KMKZ Window Coat.</div>
-      </div>
-      <div>
-        <div class="promise-title">Původ produktů vždy uvedeme</div>
-        <div class="muted">Používáme produkty z Japonska, Jižní Koreje (Gyeon) a Německa (Koch-Chemie).</div>
-      </div>
+      {#each site.promises as p (p.id)}
+        <div>
+          <div class="promise-title">{p.title}</div>
+          <div class="muted">{p.text}</div>
+        </div>
+      {/each}
     </div>
 
     <!-- Rychlá navigace -->
     <nav class="jump" aria-label="Přejít na sekci">
       <span class="jump-label">Přejít na:</span>
-      {#each jump as j (j.href)}
-        <a href={j.href}>{j.label}</a>
+      {#each catalog.categories as c (c.id)}
+        {#if pricing(c.id).length}<a href="#{c.id}">{c.navLabel}</a>{/if}
       {/each}
     </nav>
 
-    <!-- Mytí a interiér -->
-    <section id="myti">
-      <h2 class="section-title">Mytí a interiér</h2>
-      <div class="packages">
-        {#each packages as p (p.id)}
-          <article class="package {p.variant}">
-            {#if p.ribbon}<div class="ribbon">{p.ribbon}</div>{/if}
-            <div class="package-body">
-              <h3>{p.title}</h3>
-              <p class="muted">{p.lead}</p>
-              <ul>
-                {#each p.items as item (item)}<li>{item}</li>{/each}
-              </ul>
+    {#each catalog.categories as category (category.id)}
+      {@const items = pricing(category.id)}
+      {#if items.length}
+        {#if category.layout === 'packages'}
+          <section id={category.id}>
+            <h2 class="section-title">{category.name}</h2>
+            <div class="packages">
+              {#each items as s (s.id)}
+                <article class="package {s.ribbon?.tone ?? 'plain'}">
+                  {#if s.ribbon}<div class="ribbon">{s.ribbon.text}</div>{/if}
+                  <div class="package-body">
+                    <h3>{s.name}</h3>
+                    <p class="muted">{s.description}</p>
+                    {#if s.features.length}
+                      <ul>
+                        {#each s.features as f, i (i)}<li>{f}</li>{/each}
+                      </ul>
+                    {/if}
+                  </div>
+                  {#if s.rules.isPackage && packageAddons.length}
+                    <div class="addons">
+                      <div class="addons-title">Přidejte si k balíčku</div>
+                      {#each packageAddons as a (a.id)}
+                        <div class="addon"><span>{a.name}</span><span class="nowrap strong">{priceFrom(a.price)}</span></div>
+                      {/each}
+                    </div>
+                  {/if}
+                  <div class="package-price">
+                    <span class="muted">Cena</span>
+                    <span class="price" style="font-size: 36px">{priceRange(s.price)}</span>
+                  </div>
+                  <div class="package-cta">
+                    <a href="/objednavka?sluzba={s.id}" class="btn btn-block {buttonClass(s)}">Objednat</a>
+                  </div>
+                </article>
+              {/each}
             </div>
-            {#if p.addons}
-              <div class="addons">
-                <div class="addons-title">Přidejte si k balíčku</div>
-                {#each addons as a (a.label)}
-                  <div class="addon"><span>{a.label}</span><span class="nowrap strong">{a.price}</span></div>
-                {/each}
+          </section>
+        {:else if category.layout === 'feature'}
+          {#each items as s (s.id)}
+            <section id={category.id} class="special">
+              <div class="special-text">
+                <div class="special-kicker">{s.feature?.kicker ?? category.name}</div>
+                <h2>{s.name}{#if s.feature?.subtitle}<br /><span>{s.feature.subtitle}</span>{/if}</h2>
+                <p>{s.description}</p>
+                {#if s.features.length}
+                  <ul>
+                    {#each s.features as f, i (i)}<li>{f}</li>{/each}
+                  </ul>
+                {/if}
+                {#if s.feature?.originBadge}<div class="special-pill">{s.feature.originBadge}</div>{/if}
               </div>
-            {/if}
-            <div class="package-price">
-              <span class="muted">Cena</span>
-              <span class="price" style="font-size: 36px">{kc(p.price)}</span>
-            </div>
-            <div class="package-cta">
-              <a href="/objednavka?sluzba={p.id}" class="btn btn-block {p.button}">Objednat</a>
-            </div>
-          </article>
-        {/each}
-      </div>
-    </section>
-
-    <!-- Naše specialita -->
-    <section id="okna" class="special">
-      <div class="special-text">
-        <div class="special-kicker">Naše specialita · Keramická ochrana oken</div>
-        <h2>Kamikaze Collection<br /><span>KMKZ Window Coat</span></h2>
-        <p>Čistý výhled i v dešti. Voda z oken sama stéká a sklo se snadněji udržuje.</p>
-        <ul>
-          <li>Lepší výhled za deště</li>
-          <li>Snadnější údržba skel</li>
-        </ul>
-        <div class="special-pill">Japonský produkt</div>
-      </div>
-      <div class="special-buy">
-        <div class="special-warranty">Záruka 12 měsíců</div>
-        <div class="special-price">{kc(price.okna)}</div>
-        <a href="/objednavka?sluzba=okna" class="btn btn-block special-btn">Objednat</a>
-      </div>
-    </section>
-
-    <!-- Doplňkové služby -->
-    <section id="doplnky">
-      <h2 class="section-title">Doplňkové služby</h2>
-      <div class="card">
-        {#each extras as e (e.title)}
-          <div class="extra">
-            <div class="extra-main">
-              <div class="extra-head">
-                <h3>{e.title}</h3>
-                <span class="pill addon-pill">Doplněk</span>
+              <div class="special-buy">
+                {#if s.feature?.warranty}<div class="special-warranty">{s.feature.warranty}</div>{/if}
+                <div class="special-price">{priceRange(s.price)}</div>
+                <a href="/objednavka?sluzba={s.id}" class="btn btn-block special-btn">Objednat</a>
               </div>
-              <p class="muted">{e.text}</p>
-            </div>
-            <div class="extra-cond">
-              <div class="strong-700">Jen s balíčkem Interiér nebo Venek i vnitřek</div>
-              <div class="muted">{e.sub}</div>
-            </div>
-            <div class="price extra-price">{e.price}</div>
-          </div>
-        {/each}
-      </div>
-    </section>
-
-    <!-- Péče o lak -->
-    <section id="lak">
-      <h2 class="section-title">Péče o lak</h2>
-      <div class="stack" style="gap: 24px">
-        <div class="card split">
-          <div class="split-head">
-            <h3>Leštění laku</h3>
-            <p class="muted">Strojní leštění pro obnovu hloubky a lesku laku</p>
-          </div>
-          <div class="split-list">
-            <div class="line">
-              <div>
-                <div class="line-title">
-                  <span>Zimní balíček</span><span class="pill sale-pill">Akce</span>
+            </section>
+          {/each}
+        {:else if category.layout === 'addons'}
+          <section id={category.id}>
+            <h2 class="section-title">{category.name}</h2>
+            <div class="card">
+              {#each items as s (s.id)}
+                <div class="extra">
+                  <div class="extra-main">
+                    <div class="extra-head">
+                      <h3>{s.name}</h3>
+                      {#if s.badge}<span class="pill addon-pill">{s.badge}</span>{/if}
+                    </div>
+                    <p class="muted">{s.description}</p>
+                  </div>
+                  <div class="extra-cond">
+                    {#if s.rules.requiresPackage}<div class="strong-700">{needsPackage}</div>{/if}
+                    {#if s.price.note}<div class="muted">{s.price.note}</div>{/if}
+                  </div>
+                  <div class="price extra-price">{priceRange(s.price)}</div>
                 </div>
-                <div class="muted">Detailní mytí, strojní vyhlazení laku a grafenový vosk (ochrana laku na 8–12 měsíců)</div>
-              </div>
-              <span class="price line-price">{kc(price.zimni)}</span>
+              {/each}
             </div>
-            <div class="line">
-              <div>
-                <div class="line-title"><span>Jednokrokové leštění</span></div>
-                <div class="muted">Jednokrokové leštění celého vozu</div>
-              </div>
-              <span class="price line-price">{kc(price.jednokrokove)}</span>
+          </section>
+        {:else if category.layout === 'groups'}
+          <section id={category.id}>
+            <h2 class="section-title">{category.name}</h2>
+            <div class="stack" style="gap: 24px">
+              {#each groupsIn(catalog, category.id) as g (g.id)}
+                {@const lines = pricing(category.id, g.id)}
+                {#if lines.length}
+                  <div class="card split">
+                    <div class="split-head">
+                      <h3>{g.title}</h3>
+                      <p class="muted" style:margin-bottom={g.originBadge ? '14px' : null}>{g.description}</p>
+                      {#if g.originBadge}<div class="origin">Původ produktu: <strong>{g.originBadge}</strong></div>{/if}
+                    </div>
+                    <div class="split-list">
+                      {#each lines as s (s.id)}
+                        <div class="line">
+                          <div>
+                            <div class="line-title">
+                              <span>{s.name}</span>{#if s.badge}<span class="pill sale-pill">{s.badge}</span>{/if}
+                            </div>
+                            <div class="muted">{s.description}</div>
+                          </div>
+                          <span class="price line-price">{priceRange(s.price)}</span>
+                        </div>
+                      {/each}
+                    </div>
+                  </div>
+                {/if}
+              {/each}
             </div>
-          </div>
-        </div>
-
-        <div class="card split">
-          <div class="split-head">
-            <h3>Keramická ochrana laku</h3>
-            <p class="muted" style="margin-bottom: 14px">Dlouhodobá ochrana a lesk laku</p>
-            <div class="origin">Původ produktu: <strong>Jižní Korea</strong></div>
-          </div>
-          <div class="split-list">
-            <div class="line">
-              <div>
-                <div class="line-title"><span>Základní</span></div>
-                <div class="muted">Ochrana na 1 rok, cca 10 000 km</div>
+          </section>
+        {:else if category.layout === 'voucher'}
+          <section id={category.id}>
+            <h2 class="section-title">{category.name}</h2>
+            {#each items as s (s.id)}
+              <div class="card split">
+                <div class="split-head">
+                  <h3>{s.pricingTitle ?? s.name}</h3>
+                  <p class="muted">{s.description}</p>
+                </div>
+                <div class="split-list">
+                  {#if s.features.length}
+                    <ul class="voucher-list">
+                      {#each s.features as f, i (i)}<li>{f}</li>{/each}
+                    </ul>
+                  {/if}
+                  <a href="/objednavka?sluzba={s.id}" class="btn btn-red voucher-btn" style="--h: 56px; --px: 32px; --fs: 20px">Objednat poukaz</a>
+                </div>
               </div>
-              <span class="price line-price">{kc(price.keramikaZakladni)}</span>
-            </div>
-            <div class="line">
-              <div>
-                <div class="line-title"><span>Dlouhodobá</span></div>
-                <div class="muted">Ochrana 2 – 3 roky, cca 50 000 km</div>
-              </div>
-              <span class="price line-price">{kc(price.keramikaDlouhodoba)}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Dárkový poukaz -->
-    <section id="poukaz">
-      <h2 class="section-title">Dárkový poukaz</h2>
-      <div class="card split">
-        <div class="split-head">
-          <h3>Darujte lesk</h3>
-          <p class="muted">Dárek pro každého řidiče. Poukaz na jakoukoli službu vám doručíme až domů.</p>
-        </div>
-        <div class="split-list">
-          <ul class="voucher-list">
-            <li>Platnost 12 měsíců od vydání</li>
-            <li>Na vybranou službu nebo na vámi zvolenou částku</li>
-            <li>Doručení až domů</li>
-          </ul>
-          <a href="/objednavka?sluzba=poukaz" class="btn btn-red voucher-btn" style="--h: 56px; --px: 32px; --fs: 20px">Objednat poukaz</a>
-        </div>
-      </div>
-    </section>
+            {/each}
+          </section>
+        {/if}
+      {/if}
+    {/each}
 
     <!-- Poznámka k příplatku -->
-    <div class="surcharge">
-      U vozidel kategorie SUV a MPV a u vozů s nadměrným znečištěním může být cena služby navýšena o příplatek. Jeho
-      výši vám sdělíme vždy předem, před zahájením prací.
-    </div>
+    <div class="surcharge">{site.surchargeNote}</div>
 
     <!-- Závěrečná výzva -->
     <section class="cta">
       <h2>Nevíte, co vašemu autu vyhovuje?</h2>
       <p class="muted">Zavolejte nám. Poradíme s výběrem a domluvíme termín i cenu.</p>
-      <a href="tel:{contact.phone}" class="btn btn-blue nowrap cta-btn" style="--h: 64px; --px: 36px; --fs: 26px">Zavolat: {phone}</a>
-      <div class="muted">{contact.address}</div>
+      <a href="tel:{site.phone}" class="btn btn-blue nowrap cta-btn" style="--h: 64px; --px: 36px; --fs: 26px">Zavolat: {phoneLocal(site.phone)}</a>
+      <div class="muted">{site.address}</div>
     </section>
   </div>
 </div>

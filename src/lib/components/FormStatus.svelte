@@ -1,8 +1,9 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { contact } from '$lib/data/contact';
+  import type { Site } from '$lib/content';
+  import { phoneLocal } from '$lib/format';
 
-  let { status, okText }: { status: 'ok' | 'chyba' | null; okText: string } = $props();
+  let { status, okText, site }: { status: 'ok' | 'chyba' | null; okText: string; site: Site } = $props();
 
   let el: HTMLDivElement | undefined = $state();
 
@@ -19,8 +20,8 @@
   {:else if status === 'chyba'}
     <div class="status chyba">
       Zprávu se nepodařilo odeslat. Zavolejte nám prosím na
-      <a href="tel:{contact.phone}" class="nowrap">{contact.phoneShort}</a>
-      nebo napište na <a href="mailto:{contact.email}">{contact.email}</a>.
+      <a href="tel:{site.phone}" class="nowrap">{phoneLocal(site.phone)}</a>
+      nebo napište na <a href="mailto:{site.email}">{site.email}</a>.
     </div>
   {/if}
 </div>

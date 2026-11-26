@@ -1,0 +1,9 @@
+[
+  { "id": "audi-a7", "title": "Audi A7", "alt": "Červené Audi A7 po detailingu v naší dílně", "src": "/img/gallery/audi-a7", "widths": [480, 960, 1600], "width": 3024, "height": 4032, "published": true, "sortOrder": 1 },
+  { "id": "audi-rs5", "title": "Audi RS5", "alt": "Bílé Audi RS5 po detailingu v naší dílně", "src": "/img/gallery/audi-rs5", "widths": [480, 960, 1600], "width": 3024, "height": 4032, "published": true, "sortOrder": 2 },
+  { "id": "audi-r8", "title": "Audi R8", "alt": "Červené Audi R8 po detailingu v naší dílně", "src": "/img/gallery/audi-r8", "widths": [480, 640], "width": 640, "height": 744, "published": true, "sortOrder": 3 },
+  { "id": "bmw-m3", "title": "BMW M3 CS", "alt": "Bílé BMW M3 po detailingu v naší dílně", "src": "/img/gallery/bmw-m3", "widths": [480, 960, 1600], "width": 3024, "height": 4032, "published": true, "sortOrder": 4 },
+  { "id": "mercedes-s", "title": "Mercedes-Benz S", "alt": "Zelený Mercedes-Benz třídy S po detailingu v naší dílně", "src": "/img/gallery/mercedes-s", "widths": [480, 960, 1600], "width": 3024, "height": 4032, "published": true, "sortOrder": 5 },
+  { "id": "porsche-cayenne", "title": "Porsche Cayenne", "alt": "Černé Porsche Cayenne po detailingu v naší dílně", "src": "/img/gallery/porsche-cayenne", "widths": [480, 960, 1600], "width": 3024, "height": 4032, "published": true, "sortOrder": 6 },
+  { "id": "mercedes-a", "title": "Mercedes-Benz A180", "alt": "Bílý Mercedes-Benz A180 po detailingu v naší dílně", "src": "/img/gallery/mercedes-a", "widths": [480, 960, 1600], "width": 3024, "height": 4032, "published": false, "sortOrder": 7 }
+]

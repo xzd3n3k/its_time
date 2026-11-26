@@ -2,10 +2,11 @@
   import { tick } from 'svelte';
   import Seo from '$lib/components/Seo.svelte';
   import FormStatus from '$lib/components/FormStatus.svelte';
-  import { contact } from '$lib/data/contact';
+  import { phoneIntl } from '$lib/format';
   import { emailService, isEmail, isPhone } from '$lib/services/emailService';
 
-  const phoneFull = contact.phoneFull.replace(/ /g, ' ');
+  let { data } = $props();
+  const site = $derived(data.site);
 
   let form = $state({ jmeno: '', email: '', telefon: '', zprava: '', web: '' });
   let touched = $state(false);
@@ -76,7 +77,7 @@
           <p class="muted">Vyplňte formulář a my se vám ozveme, jakmile to bude možné.</p>
         </div>
 
-        <FormStatus {status} okText="Děkujeme, zprávu jsme přijali. Ozveme se vám co nejdříve." />
+        <FormStatus {site} {status} okText="Děkujeme, zprávu jsme přijali. Ozveme se vám co nejdříve." />
 
         <div class="field">
           <label for="k-jmeno">Jméno</label>
@@ -115,23 +116,23 @@
       <div class="info">
         <div class="card box">
           <div class="label">Telefon</div>
-          <a href="tel:{contact.phone}" class="big-phone">{phoneFull}</a>
+          <a href="tel:{site.phone}" class="big-phone">{phoneIntl(site.phone)}</a>
         </div>
         <div class="card box">
           <div class="label">E-mail</div>
-          <a href="mailto:{contact.email}" class="big-link">{contact.email}</a>
+          <a href="mailto:{site.email}" class="big-link">{site.email}</a>
         </div>
         <div class="card box">
           <div class="label">Adresa dílny</div>
-          <a href={contact.mapUrl} target="_blank" rel="noopener" class="address">{contact.address}</a>
+          <a href={site.mapUrl} target="_blank" rel="noopener" class="address">{site.address}</a>
         </div>
         <div class="card box">
           <div class="label" style="margin-bottom: 8px">Otevírací doba</div>
-          {#each contact.hours as h (h.days)}
+          {#each site.hours as h (h.id)}
             <div class="hours"><span>{h.days}</span><strong>{h.time}</strong></div>
           {/each}
         </div>
-        <div class="muted" style="padding: 0 4px">IČO {contact.ico}</div>
+        <div class="muted" style="padding: 0 4px">IČO {site.ico}</div>
       </div>
     </div>
   </div>
